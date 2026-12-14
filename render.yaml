@@ -8,7 +8,9 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: MAGIC_DOVE_DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: magic-dove-db
+          property: connectionString
       - key: MAGIC_DOVE_ALLOWED_ORIGINS
         sync: false
       - key: MAGIC_DOVE_ALLOWED_HOSTS
@@ -21,3 +23,8 @@ services:
         value: /tmp/magic-dove-uploads
       - key: MAGIC_DOVE_MAX_UPLOAD_BYTES
         value: "20000000"
+
+databases:
+  - name: magic-dove-db
+    databaseName: magic_dove
+    plan: free
