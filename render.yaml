@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: magic-dove-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: MAGIC_DOVE_DATABASE_URL
+        sync: false
+      - key: MAGIC_DOVE_ALLOWED_ORIGINS
+        sync: false
+      - key: MAGIC_DOVE_ALLOWED_HOSTS
+        sync: false
+      - key: MAGIC_DOVE_COOKIE_SECURE
+        value: "true"
+      - key: MAGIC_DOVE_COOKIE_SAMESITE
+        value: "none"
+      - key: MAGIC_DOVE_UPLOAD_DIR
+        value: /tmp/magic-dove-uploads
+      - key: MAGIC_DOVE_MAX_UPLOAD_BYTES
+        value: "20000000"

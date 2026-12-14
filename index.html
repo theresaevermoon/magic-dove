@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f5" />
+    <meta name="description" content="Magic Dove — obrolan yang terasa dekat." />
+    <title>Magic Dove — Ruang obrolanmu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="system">
+    <main id="intro-screen" class="intro-screen">
+      <div class="intro-orbit orbit-a"></div>
+      <div class="intro-orbit orbit-b"></div>
+      <div class="intro-star intro-star-a">✦</div>
+      <div class="intro-star intro-star-b">✧</div>
+      <div class="intro-copy">
+        <a class="brand intro-brand" href="#" aria-label="Magic Dove">
+          <span class="brand-mark"><span></span><span></span></span>
+          <span>magic <b>dove</b></span>
+        </a>
+        <p class="eyebrow">RUANG KECILMU DI INTERNET</p>
+        <h1>Lebih dekat,<br />di setiap <span>cerita.</span></h1>
+        <p class="intro-description">Tempat sederhana untuk berbagi kabar, menyimpan momen, dan tetap dekat dengan orang-orang tersayang.</p>
+        <button id="intro-start" class="primary-button">Mulai <span aria-hidden="true">↗</span></button>
+        <div class="intro-footnote"><span class="secure-dot"></span> Percakapan personal, dengan sentuhan hangat</div>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="art-halo"></div><div class="art-moon"></div>
+        <div class="art-message message-one">Hai, apa kabar? <span>09.41</span></div>
+        <div class="art-dove">✦</div>
+        <div class="art-message message-two">Baik! Senang dengar kabarmu ✨ <span>09.42</span></div>
+        <span class="art-orbit-dot"></span>
+      </div>
+      <div class="intro-footer"><span>MAGIC DOVE</span><span>OBROLAN YANG TERASA DEKAT</span></div>
+    </main>
+
+    <main id="auth-screen" class="auth-screen is-hidden">
+      <a class="brand auth-brand" href="#" data-route="intro" aria-label="Kembali ke Magic Dove">
+        <span class="brand-mark"><span></span><span></span></span><span>magic <b>dove</b></span>
+      </a>
+      <div class="auth-art" aria-hidden="true"><div class="auth-halo"></div><div class="auth-dove">✦</div></div>
+      <section class="auth-card">
+        <p id="auth-eyebrow" class="eyebrow">RUANG KECILMU DI INTERNET</p>
+        <h1 id="auth-title">Senang bertemu<br />kembali.</h1>
+        <p id="auth-description">Masuk dan lanjutkan cerita bersama orang-orang tersayang.</p>
+        <form id="login-form" class="auth-form">
+          <label for="login-username">Username</label>
+          <div class="field"><span aria-hidden="true">@</span><input id="login-username" name="username" type="text" autocomplete="username" placeholder="nama kamu" required minlength="3" maxlength="24" pattern="[A-Za-z0-9._\x2d]+" title="Gunakan 3–24 huruf, angka, titik, garis bawah, atau tanda hubung." /></div>
+          <label for="login-password">Sandi</label>
+          <div class="field"><span class="lock-mark" aria-hidden="true"></span><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan sandi" required minlength="8" /><button class="password-toggle" type="button" data-password-toggle="login-password">Lihat</button></div>
+          <p id="login-error" class="form-error" role="alert"></p>
+          <button class="primary-button auth-submit" type="submit">Masuk <span aria-hidden="true">↗</span></button>
+        </form>
+        <form id="register-form" class="auth-form is-hidden">
+          <label for="register-display-name">Nama tampilan <small>(opsional)</small></label>
+          <div class="field"><span aria-hidden="true">✦</span><input id="register-display-name" name="displayName" type="text" autocomplete="name" placeholder="Nama yang dilihat teman" maxlength="32" /></div>
+          <label for="register-username">Username</label>
+          <div class="field"><span aria-hidden="true">@</span><input id="register-username" name="username" type="text" autocomplete="username" placeholder="contoh: dove_arya" required minlength="3" maxlength="24" pattern="[A-Za-z0-9._\x2d]+" title="Gunakan 3–24 huruf, angka, titik, garis bawah, atau tanda hubung." /></div>
+          <label for="register-password">Sandi <small>(minimal 8 karakter)</small></label>
+          <div class="field"><span class="lock-mark" aria-hidden="true"></span><input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Buat sandi" required minlength="8" /><button class="password-toggle" type="button" data-password-toggle="register-password">Lihat</button></div>
+          <label for="confirm-password">Konfirmasi sandi</label>
+          <div class="field"><span class="lock-mark" aria-hidden="true"></span><input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Ulangi sandi" required minlength="8" /><button class="password-toggle" type="button" data-password-toggle="confirm-password">Lihat</button></div>
+          <p id="register-error" class="form-error" role="alert"></p>
+          <button class="primary-button auth-submit" type="submit">Buat akun <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="auth-switch-copy"><span id="auth-switch-prompt">Belum punya akun?</span> <button id="auth-switch" type="button">Daftar dulu</button></p>
+        <p class="auth-footnote"><span class="secure-dot"></span> Username unik untuk semua akun Magic Dove</p>
+      </section>
+    </main>
+
+    <div id="app-screen" class="app-shell is-hidden">
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <a class="brand app-brand" href="#" data-route="chats" aria-label="Magic Dove beranda">
+            <span class="brand-mark"><span></span><span></span></span><span>magic <b>dove</b></span>
+          </a>
+          <button id="sidebar-new-chat" class="icon-button" aria-label="Chat baru" title="Chat baru" data-action="new-chat"><span class="icon icon-plus"></span></button>
+        </header>
+        <div class="sidebar-account">
+          <button class="profile-avatar avatar" id="sidebar-avatar" data-route="profile" aria-label="Buka profil"></button>
+          <div class="sidebar-account-copy"><strong id="sidebar-name">Pengguna</strong><span id="sidebar-username">@username</span></div>
+          <button class="icon-button" data-route="settings" aria-label="Pengaturan" title="Pengaturan"><span class="icon icon-settings"></span></button>
+        </div>
+        <label class="search-box"><span class="icon icon-search"></span><input id="global-search" type="search" placeholder="Cari chat, pesan..." aria-label="Cari chat dan pesan" /><kbd>⌘ K</kbd></label>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <button class="main-nav-item active" data-route="chats"><span class="icon icon-chat"></span><span>Chat</span><span id="unread-total" class="nav-badge"></span></button>
+          <button class="main-nav-item" data-route="status"><span class="icon icon-status"></span><span>Status</span><span class="nav-indicator"></span></button>
+          <button class="main-nav-item" data-route="communities"><span class="icon icon-community"></span><span>Komunitas</span></button>
+        </nav>
+        <div class="sidebar-section-heading"><span>RUANG OBROLAN</span><button class="quiet-button" data-action="new-group" aria-label="Buat grup">＋</button></div>
+        <div id="sidebar-thread-list" class="sidebar-thread-list"></div>
+        <footer class="sidebar-footer">
+          <button class="sidebar-footer-link" data-route="profile"><span class="icon icon-user"></span><span>Profil</span></button>
+          <button class="sidebar-footer-link" data-route="settings"><span class="icon icon-settings"></span><span>Pengaturan</span></button>
+          <button class="sidebar-footer-link" data-action="logout"><span class="icon icon-logout"></span><span>Keluar</span></button>
+        </footer>
+      </aside>
+      <main class="workspace" id="workspace">
+        <header class="workspace-header" id="workspace-header">
+          <button class="icon-button mobile-menu-button" data-action="mobile-back" aria-label="Kembali"><span class="icon icon-back"></span></button>
+          <div class="workspace-title-wrap"><p class="eyebrow" id="workspace-eyebrow">RUANG KECILMU DI INTERNET</p><h1 id="workspace-title">Percakapan</h1></div>
+          <div id="workspace-actions" class="workspace-actions"></div>
+        </header>
+        <section id="page-view" class="page-view" aria-live="polite"></section>
+      </main>
+      <nav class="mobile-nav" aria-label="Navigasi ponsel">
+        <button class="mobile-nav-item active" data-route="chats"><span class="icon icon-chat"></span><span>Chat</span></button>
+        <button class="mobile-nav-item" data-route="status"><span class="icon icon-status"></span><span>Status</span></button>
+        <button class="mobile-nav-item" data-route="communities"><span class="icon icon-community"></span><span>Komunitas</span></button>
+        <button class="mobile-nav-item" data-route="profile"><span class="icon icon-user"></span><span>Profil</span></button>
+        <button class="mobile-nav-item" data-route="settings"><span class="icon icon-settings"></span><span>Pengaturan</span></button>
+      </nav>
+    </div>
+
+    <input id="media-input" class="is-hidden" type="file" accept="image/*,video/*,audio/webm,audio/ogg,application/pdf,.docx,.xlsx,.csv,.txt" />
+    <input id="avatar-input" class="is-hidden" type="file" accept="image/*" />
+    <input id="status-input" class="is-hidden" type="file" accept="image/*,video/*" />
+    <dialog id="dialog" class="app-dialog"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
